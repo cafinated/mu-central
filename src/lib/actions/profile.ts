@@ -30,6 +30,7 @@ export async function completeProfileAction(
 
   const { error } = await supabase.from("profiles").upsert({
     id: user.id,
+    email: user.email,
     full_name: fullName,
     branch,
     year,
