@@ -1,36 +1,40 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# MU Central
 
-## Getting Started
+A community hub for MU students — Notice Board, Lost & Found, and a Buy & Sell marketplace — restricted to verified `@mastersunion.org` email addresses.
 
-First, run the development server:
+## Tech stack
+
+- Next.js (App Router) + TypeScript
+- Tailwind CSS v4
+- Supabase (Postgres, Auth, Storage)
+- Deployed on Vercel
+
+## Local development
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+You'll need a `.env.local` file — copy `.env.example` and fill in your Supabase project's URL and anon/publishable key.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Database setup
 
-## Learn More
+Run these in your Supabase project's SQL Editor, in order:
 
-To learn more about Next.js, take a look at the following resources:
+1. `supabase/schema.sql` — tables, enums, and RLS policies for `profiles`, `notices`, `lost_found`, `marketplace`
+2. `supabase/add_profile_email.sql` — adds the `email` column to `profiles` (used by Lost & Found's contact-reveal buttons)
+3. `supabase/storage.sql` — creates the `post-images` storage bucket and its access policies
+4. `supabase/domain_restriction.sql` — optional, adds a database-level trigger blocking signups outside the allowed email domain
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Deployment
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Connected to Vercel for auto-deploy on push to `main`. Required environment variables (Project Settings → Environment Variables, applied to Production):
 
-## Deploy on Vercel
+- `NEXT_PUBLIC_SUPABASE_URL`
+- `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+- `NEXT_PUBLIC_ALLOWED_EMAIL_DOMAIN`
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+After deploying, add the production URL to Supabase's **Authentication → URL Configuration** (both Site URL and Redirect URLs), or auth email links will fail.
