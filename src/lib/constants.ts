@@ -68,6 +68,18 @@ export const MARKETPLACE_CONDITION_LABELS: Record<MarketplaceCondition, string> 
   used: "Used",
 };
 
+export const YEAR_OPTIONS = [
+  "1st Year",
+  "2nd Year",
+  "3rd Year",
+  "4th Year",
+  "5th Year",
+];
+
+export function sanitizeSearchTerm(term: string): string {
+  return term.trim().replace(/[,()%]/g, "");
+}
+
 export function formatPriceINR(price: number): string {
   return new Intl.NumberFormat("en-IN", {
     style: "currency",

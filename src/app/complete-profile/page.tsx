@@ -5,16 +5,9 @@ import {
   completeProfileAction,
   type ProfileFormState,
 } from "@/lib/actions/profile";
+import { YEAR_OPTIONS } from "@/lib/constants";
 
 const initialState: ProfileFormState = { error: null };
-
-const YEAR_OPTIONS = [
-  "1st Year",
-  "2nd Year",
-  "3rd Year",
-  "4th Year",
-  "5th Year",
-];
 
 export default function CompleteProfilePage() {
   const [state, formAction, isPending] = useActionState(
