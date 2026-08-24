@@ -15,7 +15,7 @@ export default function SignupPage() {
 
   return (
     <main className="mx-auto flex min-h-screen max-w-md flex-col justify-center px-6 py-12">
-      <h1 className="text-3xl font-bold">Create your account</h1>
+      <h1 className="font-display text-3xl font-bold">Create your account</h1>
       <p className="mt-2 text-sm text-neutral-500">
         Only @{ALLOWED_EMAIL_DOMAIN} email addresses can sign up.
       </p>

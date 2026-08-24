@@ -3,7 +3,7 @@ import Link from "next/link";
 export default function AuthCodeErrorPage() {
   return (
     <main className="mx-auto flex min-h-screen max-w-md flex-col items-center justify-center px-6 py-12 text-center">
-      <h1 className="text-2xl font-bold">
+      <h1 className="font-display text-2xl font-bold">
         Confirmation link invalid or expired
       </h1>
       <p className="mt-2 text-sm text-neutral-500">

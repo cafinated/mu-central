@@ -14,7 +14,7 @@ export default function LoginPage() {
 
   return (
     <main className="mx-auto flex min-h-screen max-w-md flex-col justify-center px-6 py-12">
-      <h1 className="text-3xl font-bold">Welcome back</h1>
+      <h1 className="font-display text-3xl font-bold">Welcome back</h1>
       <p className="mt-2 text-sm text-neutral-500">
         Log in with your college email.
       </p>
