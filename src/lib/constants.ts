@@ -1,4 +1,8 @@
-import type { NoticeCategory } from "@/lib/types";
+import type {
+  MarketplaceCategory,
+  MarketplaceCondition,
+  NoticeCategory,
+} from "@/lib/types";
 
 export const ALLOWED_EMAIL_DOMAIN =
   process.env.NEXT_PUBLIC_ALLOWED_EMAIL_DOMAIN ?? "mastersunion.org";
@@ -31,3 +35,43 @@ export const NOTICE_CATEGORY_STYLES: Record<NoticeCategory, string> = {
   general:
     "bg-neutral-100 text-neutral-700 dark:bg-neutral-800 dark:text-neutral-300",
 };
+
+export const MARKETPLACE_CATEGORIES: {
+  value: MarketplaceCategory;
+  label: string;
+}[] = [
+  { value: "books", label: "Books" },
+  { value: "electronics", label: "Electronics" },
+  { value: "furniture", label: "Furniture" },
+  { value: "other", label: "Other" },
+];
+
+export const MARKETPLACE_CATEGORY_LABELS: Record<MarketplaceCategory, string> = {
+  books: "Books",
+  electronics: "Electronics",
+  furniture: "Furniture",
+  other: "Other",
+};
+
+export const MARKETPLACE_CONDITIONS: {
+  value: MarketplaceCondition;
+  label: string;
+}[] = [
+  { value: "new", label: "New" },
+  { value: "like_new", label: "Like New" },
+  { value: "used", label: "Used" },
+];
+
+export const MARKETPLACE_CONDITION_LABELS: Record<MarketplaceCondition, string> = {
+  new: "New",
+  like_new: "Like New",
+  used: "Used",
+};
+
+export function formatPriceINR(price: number): string {
+  return new Intl.NumberFormat("en-IN", {
+    style: "currency",
+    currency: "INR",
+    maximumFractionDigits: 0,
+  }).format(price);
+}

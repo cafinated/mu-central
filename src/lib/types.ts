@@ -26,3 +26,25 @@ export type LostFoundItem = {
   created_at: string;
   profiles: { full_name: string | null; email: string | null } | null;
 };
+
+export type MarketplaceCategory =
+  | "books"
+  | "electronics"
+  | "furniture"
+  | "other";
+export type MarketplaceCondition = "new" | "like_new" | "used";
+export type MarketplaceStatus = "available" | "sold";
+
+export type MarketplaceListing = {
+  id: string;
+  user_id: string;
+  title: string;
+  description: string;
+  price: number;
+  category: MarketplaceCategory;
+  condition: MarketplaceCondition;
+  image_url: string | null;
+  status: MarketplaceStatus;
+  created_at: string;
+  profiles: { full_name: string | null } | null;
+};
