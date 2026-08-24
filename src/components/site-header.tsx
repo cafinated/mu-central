@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Bell, PackageSearch, ShoppingBag } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import { logoutAction } from "@/lib/actions/auth";
+import { ThemeToggle } from "@/components/theme-toggle";
 
 export async function SiteHeader() {
   const supabase = await createClient();
@@ -61,6 +62,7 @@ export async function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-3">
+          <ThemeToggle />
           <Link href="/profile" title="Your profile">
             {avatarUrl ? (
               <Image

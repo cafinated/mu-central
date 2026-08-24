@@ -1,10 +1,19 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
   --background: #fafafa;
   --foreground: #18181b;
   --card: #ffffff;
   --card-border: #e4e4e7;
+}
+
+.dark {
+  --background: #0a0a0b;
+  --foreground: #f4f4f5;
+  --card: #18181b;
+  --card-border: #27272a;
 }
 
 @theme inline {
@@ -14,13 +23,4 @@
   --color-card-border: var(--card-border);
   --font-sans: var(--font-inter);
   --font-display: var(--font-poppins);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0b;
-    --foreground: #f4f4f5;
-    --card: #18181b;
-    --card-border: #27272a;
-  }
 }
