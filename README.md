@@ -1,6 +1,18 @@
 # MU Central
 
-A community hub for MU students — Notice Board, Lost & Found, and a Buy & Sell marketplace — restricted to verified `@mastersunion.org` email addresses.
+One place for a campus's notices, lost items and second-hand sales, so they stop getting buried in group chats. Only verified `@mastersunion.org` email addresses can join.
+
+[![A notice being posted, a found ID card being claimed, and the marketplace](docs/preview.webp)](https://github.com/cafinated/cafinated/blob/main/films/mu-central.mp4)
+
+[Open the app](https://mu-central.vercel.app) (campus email needed) · [Case study](https://shivambirmole.live/work/mu-central/) · [Watch the film](https://github.com/cafinated/cafinated/blob/main/films/mu-central.mp4)
+
+<sub>The film shows the real app with invented people and posts.</sub>
+
+## What it does
+
+- **Notice Board:** academic, event, urgent and general notices, with important ones pinned to the top.
+- **Lost & Found:** post what you lost or found. "This is mine" shows you how to reach the other person.
+- **Buy & Sell:** list books, electronics and furniture for other students, and sort by newest or price.
 
 ## Tech stack
 
